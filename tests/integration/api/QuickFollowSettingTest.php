@@ -70,7 +70,7 @@ class QuickFollowSettingTest extends TestCase
     {
         return [
             'follow discussions' => ['follow'],
-            'follow all' => ['lurk'],
+            'follow all'         => ['lurk'],
         ];
     }
 
@@ -86,9 +86,9 @@ class QuickFollowSettingTest extends TestCase
     public static function invalidLevels(): array
     {
         return [
-            'empty' => [''],
+            'empty'    => [''],
             'unfollow' => ['unfollow'],
-            'unknown' => ['everything'],
+            'unknown'  => ['everything'],
         ];
     }
 }
