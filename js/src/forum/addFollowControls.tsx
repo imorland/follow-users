@@ -7,15 +7,7 @@ import UserCard from 'flarum/forum/components/UserCard';
 import { findFirstVdomChild } from './util/findVdomChild';
 import ItemList from 'flarum/common/utils/ItemList';
 import type Mithril from 'mithril';
-
-/**
- * Opens the SelectFollowLevelModal with the provided user.
- */
-function openFollowLevelModal(user: User) {
-  if (!(user instanceof User)) return;
-
-  app.modal.show(() => import('./components/SelectFollowLevelModal'), { user });
-}
+import { followUser, isFollowPending } from './util/followUser';
 
 export default function addFollowControls() {
   // @ts-expect-error - extend typing doesn't handle static method signatures with multiple parameters well
@@ -52,7 +44,7 @@ export default function addFollowControls() {
 
     items.add(
       'follow',
-      <Button icon={icon} onclick={openFollowLevelModal.bind(this, typedUser)}>
+      <Button icon={icon} loading={isFollowPending(typedUser)} onclick={() => followUser(typedUser)}>
         {app.translator.trans(`ianm-follow-users.forum.user_controls.${typedUser.followed() ? 'change_button' : 'follow_button'}`)}
       </Button>
     );
@@ -72,7 +64,7 @@ export default function addFollowControls() {
     }
 
     const followButton = (
-      <Button className="Button Button--follow-profile" icon="fas fa-user-friends" onclick={openFollowLevelModal.bind(this, user)}>
+      <Button className="Button Button--follow-profile" icon="fas fa-user-friends" loading={isFollowPending(user)} onclick={() => followUser(user)}>
         {user.followed()
           ? app.translator.trans(`ianm-follow-users.forum.badge.label.${user.followed()}`)
           : app.translator.trans('ianm-follow-users.forum.user_controls.follow_button')}
