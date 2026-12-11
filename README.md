@@ -10,6 +10,7 @@ Building on top of `fof/follow-tags`, this extension allows for following of ind
 - Adds a 'Followed User' badge to users that _you_ follow, forum wide
 - Adds A 'Followed Users' filter to the following filter
 - Permission for which groups can be followed
+- Optional quick follow: admins can choose a follow level that the Follow button applies straight away, without asking
 - User preference to block followers
 - Notifications for 'Followed', 'Unfollowed', 'Followed User Started Discussion' and 'Followed User Posted'
 - Integration with `fof/user-directory`

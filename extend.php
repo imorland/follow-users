@@ -120,8 +120,10 @@ return [
     (new Extend\Settings())
         ->default('ianm-follow-users.button-on-profile', false)
         ->default('ianm-follow-users.stats-on-profile', true)
+        ->default('ianm-follow-users.quick-follow', '')
         ->serializeToForum('ianm-follow-users.button-on-profile', 'ianm-follow-users.button-on-profile', 'boolVal')
-        ->serializeToForum('ianm-follow-users.stats-on-profile', 'ianm-follow-users.stats-on-profile', 'boolVal'),
+        ->serializeToForum('ianm-follow-users.stats-on-profile', 'ianm-follow-users.stats-on-profile', 'boolVal')
+        ->serializeToForum('ianm-follow-users.quick-follow', 'ianm-follow-users.quick-follow', fn ($level) => in_array($level, ['follow', 'lurk'], true) ? $level : null),
 
     (new Extend\Conditional())
         ->whenExtensionEnabled('flarum-gdpr', fn () => [

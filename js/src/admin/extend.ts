@@ -42,5 +42,16 @@ export default [
       label: app.translator.trans('ianm-follow-users.admin.settings.stats-on-profile-label'),
       type: 'bool',
       setting: 'ianm-follow-users.stats-on-profile',
+    }))
+    .setting(() => ({
+      label: app.translator.trans('ianm-follow-users.admin.settings.quick-follow-label'),
+      help: app.translator.trans('ianm-follow-users.admin.settings.quick-follow-help'),
+      type: 'select',
+      setting: 'ianm-follow-users.quick-follow',
+      options: {
+        '': app.translator.trans('ianm-follow-users.admin.settings.quick-follow-off'),
+        follow: app.translator.trans('ianm-follow-users.lib.follow_levels.follow.name'),
+        lurk: app.translator.trans('ianm-follow-users.lib.follow_levels.lurk.name'),
+      },
     })),
 ];
