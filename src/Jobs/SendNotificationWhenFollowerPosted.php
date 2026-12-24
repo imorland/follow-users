@@ -14,45 +14,26 @@ namespace IanM\FollowUsers\Jobs;
 
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Post\Post;
-use IanM\FollowUsers\FollowState;
 use IanM\FollowUsers\Notifications\NewPostByUserBlueprint;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Collection;
 
-class SendNotificationWhenFollowerPosted implements ShouldQueue
+class SendNotificationWhenFollowerPosted extends NotifyFollowersJob
 {
-    use Queueable;
-    use SerializesModels;
-
-    protected ?int $lastPostNumber = null;
-
     public function __construct(protected Post $post)
     {
+        parent::__construct();
     }
 
     public function handle(NotificationSyncer $notifications): void
     {
-        if (!$this->post->exists || null === $this->post->user->followedBy) {
+        $author = $this->post->user;
+
+        if (!$this->post->exists || !$author) {
             return;
         }
 
-        $discussion = $this->post->discussion;
-
-        $actor = $this->post->user;
-        /**
-         * @var Collection
-         */
-        $notify = $this->post->user->followedBy
-            ->reject(function ($user) use ($discussion, $actor) {
-                return !$discussion->newQuery()->whereVisibleTo($user)->find($discussion->id)
-                    || !$this->post->isVisibleTo($user) || FollowState::for($user, $actor) !== 'lurk';
-            });
-
         $notifications->sync(
             new NewPostByUserBlueprint($this->post),
-            $notify->all()
+            $this->recipients($author, $this->post, 'lurk')
         );
     }
 }
