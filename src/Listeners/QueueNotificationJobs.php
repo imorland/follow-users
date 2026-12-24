@@ -13,7 +13,6 @@
 namespace IanM\FollowUsers\Listeners;
 
 use Flarum\Approval\Event\PostWasApproved;
-use Flarum\Discussion\Discussion;
 use Flarum\Discussion\Event\Started;
 use Flarum\Post\Event\Saving as PostSaving;
 use Flarum\Post\Post;
@@ -54,12 +53,9 @@ class QueueNotificationJobs
 
     public function whenDiscussionStarted(Started $event): void
     {
-        $event->discussion->afterSave(function (Discussion $discussion) {
-            // @phpstan-ignore-next-line
-            resolve('flarum.queue.connection')->push(
-                new Jobs\SendNotificationWhenDiscussionIsStarted($discussion)
-            );
-        });
+        $this->queue->push(
+            new Jobs\SendNotificationWhenDiscussionIsStarted($event->discussion)
+        );
     }
 
     public function whenPostCreated(PostSaving $event): void
