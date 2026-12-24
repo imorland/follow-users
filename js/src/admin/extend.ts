@@ -33,21 +33,42 @@ export default [
       'moderate',
       94
     )
+    .section(
+      () => ({
+        id: 'profiles',
+        icon: 'fas fa-id-card',
+        label: app.translator.trans('ianm-follow-users.admin.sections.profiles.label'),
+        description: app.translator.trans('ianm-follow-users.admin.sections.profiles.description'),
+      }),
+      20
+    )
+    .section(
+      () => ({
+        id: 'following',
+        icon: 'fas fa-user-plus',
+        label: app.translator.trans('ianm-follow-users.admin.sections.following.label'),
+        description: app.translator.trans('ianm-follow-users.admin.sections.following.description'),
+      }),
+      10
+    )
     .setting(() => ({
       label: app.translator.trans('ianm-follow-users.admin.settings.button-on-profile-label'),
       type: 'bool',
       setting: 'ianm-follow-users.button-on-profile',
+      section: 'profiles',
     }))
     .setting(() => ({
       label: app.translator.trans('ianm-follow-users.admin.settings.stats-on-profile-label'),
       type: 'bool',
       setting: 'ianm-follow-users.stats-on-profile',
+      section: 'profiles',
     }))
     .setting(() => ({
       label: app.translator.trans('ianm-follow-users.admin.settings.quick-follow-label'),
       help: app.translator.trans('ianm-follow-users.admin.settings.quick-follow-help'),
       type: 'select',
       setting: 'ianm-follow-users.quick-follow',
+      section: 'following',
       options: {
         '': app.translator.trans('ianm-follow-users.admin.settings.quick-follow-off'),
         follow: app.translator.trans('ianm-follow-users.lib.follow_levels.follow.name'),
