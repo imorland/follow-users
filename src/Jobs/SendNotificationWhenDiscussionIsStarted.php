@@ -12,46 +12,40 @@
 
 namespace IanM\FollowUsers\Jobs;
 
-use Flarum\Database\ScopeVisibilityTrait;
 use Flarum\Discussion\Discussion;
 use Flarum\Notification\NotificationSyncer;
+use Flarum\Queue\AbstractJob;
 use Flarum\User\User;
 use IanM\FollowUsers\Notifications\NewDiscussionBlueprint;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Queue\SerializesModels;
 
-class SendNotificationWhenDiscussionIsStarted implements ShouldQueue
+class SendNotificationWhenDiscussionIsStarted extends AbstractJob
 {
-    use Queueable;
-    use SerializesModels;
-    use ScopeVisibilityTrait;
-
     public function __construct(protected Discussion $discussion)
     {
+        parent::__construct();
     }
 
     public function handle(NotificationSyncer $notifications): void
     {
-        $firstPost = $this->discussion->firstPost ?? $this->discussion->posts()->orderBy('number')->first();
+        $firstPost = $this->discussion->firstPost ?? $this->discussion->posts()->where('number', 1)->first();
+        $author = $this->discussion->user;
 
-        if (!$firstPost || null === $this->discussion->user->followedBy) {
+        if (!$firstPost || !$author) {
             return;
         }
 
-        /**
-         * @var Collection<int, User>
-         */
-        $notify = $this->discussion->user->followedBy
-            ->reject(function ($user) use ($firstPost) {
-                return !$this->discussion->newQuery()->whereVisibleTo($user)->find($this->discussion->id)
-                    || !$firstPost->isVisibleTo($user);
-            });
+        // Neither the followers loaded on the author nor the groups and permissions
+        // loaded on each follower may reach the syncer: it queues both in full.
+        $visibleTo = $author->followedBy()
+            ->with('groups')
+            ->get()
+            // A post is only visible when its discussion is.
+            ->filter(fn (User $user) => $firstPost->isVisibleTo($user))
+            ->modelKeys();
 
         $notifications->sync(
             new NewDiscussionBlueprint($this->discussion, $firstPost),
-            $notify->all()
+            User::query()->findMany($visibleTo)->all()
         );
     }
 }
