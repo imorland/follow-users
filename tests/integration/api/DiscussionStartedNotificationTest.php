@@ -18,6 +18,7 @@ use Flarum\Notification\Notification;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
+use IanM\FollowUsers\FollowState;
 use IanM\FollowUsers\Jobs\SendNotificationWhenDiscussionIsStarted;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Mail\Events\MessageSending;
@@ -159,7 +160,7 @@ class DiscussionStartedNotificationTest extends TestCase
     }
 
     #[Test]
-    public function the_job_does_not_load_the_followers_onto_the_author()
+    public function the_job_leaves_nothing_it_looked_up_on_the_author()
     {
         $discussion = Discussion::findOrFail($this->startDiscussion());
 
@@ -167,6 +168,7 @@ class DiscussionStartedNotificationTest extends TestCase
 
         $this->assertTrue($discussion->relationLoaded('user'));
         $this->assertFalse($discussion->user->relationLoaded('followedBy'));
+        $this->assertFalse($discussion->user->relationLoaded('groups'));
     }
 
     #[Test]
@@ -192,6 +194,20 @@ class DiscussionStartedNotificationTest extends TestCase
         $this->runJob($discussion->refresh());
 
         $this->assertSame([], $this->alertedUserIds());
+    }
+
+    #[Test]
+    public function only_followers_who_may_still_follow_are_notified_once_the_author_prevents_following()
+    {
+        $this->app();
+        User::findOrFail(2)->setPreference('blocksFollow', true)->save();
+        // Admins may follow anyone.
+        FollowState::create(['user_id' => 1, 'followed_user_id' => 2, 'subscription' => 'follow']);
+
+        $this->startDiscussion();
+
+        $this->assertEquals([1], $this->alertedUserIds());
+        $this->assertCount(1, $this->emails);
     }
 
     protected function runJob(Discussion $discussion): void

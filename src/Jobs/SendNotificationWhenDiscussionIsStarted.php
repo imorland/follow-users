@@ -14,11 +14,9 @@ namespace IanM\FollowUsers\Jobs;
 
 use Flarum\Discussion\Discussion;
 use Flarum\Notification\NotificationSyncer;
-use Flarum\Queue\AbstractJob;
-use Flarum\User\User;
 use IanM\FollowUsers\Notifications\NewDiscussionBlueprint;
 
-class SendNotificationWhenDiscussionIsStarted extends AbstractJob
+class SendNotificationWhenDiscussionIsStarted extends NotifyFollowersJob
 {
     public function __construct(protected Discussion $discussion)
     {
@@ -34,18 +32,9 @@ class SendNotificationWhenDiscussionIsStarted extends AbstractJob
             return;
         }
 
-        // Neither the followers loaded on the author nor the groups and permissions
-        // loaded on each follower may reach the syncer: it queues both in full.
-        $visibleTo = $author->followedBy()
-            ->with('groups')
-            ->get()
-            // A post is only visible when its discussion is.
-            ->filter(fn (User $user) => $firstPost->isVisibleTo($user))
-            ->modelKeys();
-
         $notifications->sync(
             new NewDiscussionBlueprint($this->discussion, $firstPost),
-            User::query()->findMany($visibleTo)->all()
+            $this->recipients($author, $firstPost)
         );
     }
 }
