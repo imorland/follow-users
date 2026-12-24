@@ -1230,10 +1230,10 @@
   resolved "https://registry.yarnpkg.com/@discoveryjs/json-ext/-/json-ext-0.5.7.tgz#1d572bfbbe14b7704e0ba0f39b74815b84870d70"
   integrity sha512-dBVuXR082gk3jsFp7Rd/JI4kytwGHecnCoTtXFb7DB6CNHp4rg5k1bhg0nWdLGLnOV71lmDzGQaLMy8iPLY0pw==
 
-"@flarum/jest-config@^2.1.1":
-  version "2.1.1"
-  resolved "https://registry.yarnpkg.com/@flarum/jest-config/-/jest-config-2.1.1.tgz#7a7a010d66c75230e990183e13fecd10db204835"
-  integrity sha512-55+ILQTmwa2FvFLlkfgm1J65A0uC4u5BQqgijketNFl6s/dFfpyLd2XxbxQICroUHQtRphp1KU4zPNqn/8fUEg==
+"@flarum/jest-config@^2.2.0":
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/@flarum/jest-config/-/jest-config-2.2.0.tgz#b6f42413ba67d457bb414c6f5a318155ff92c975"
+  integrity sha512-pVILNIBR8DHZ5GLHM8mM+TTsQhJgtiGUHHgbsMxuYZlEL2dPV16EM70eszTUAXb/d4zlQKjtUATrJ3+N0uw/Mg==
   dependencies:
     "@types/jest" "^29.2.2"
     babel-jest "^29.3.1"
@@ -1261,7 +1261,7 @@
     throttle-debounce "^3.0.1"
     ts-jest "^29.0.3"
     web-haptics "^0.0.6"
-    xslt-polyfill "^1.0.21"
+    xslt-polyfill "^1.0.38"
 
 "@flarum/prettier-config@^1.0.0":
   version "1.0.0"
@@ -2963,10 +2963,29 @@ flarum-tsconfig@^2.0.0:
     "@types/throttle-debounce" "^2.1.0"
     dayjs "^1.10.4"
 
-flarum-webpack-config@^3.1.0, flarum-webpack-config@^3.1.1:
+flarum-webpack-config@^3.1.0:
   version "3.1.1"
   resolved "https://registry.yarnpkg.com/flarum-webpack-config/-/flarum-webpack-config-3.1.1.tgz#0ae70f075f0cbe92627f5cedde53c8d666022eff"
   integrity sha512-44pUut8hKjNAmqHFsU8K5xS3QmYyiKGtUKpg4HWOiWzbvO4fxRPC5zh+hIeT51tvs+aUz48ZmS6pRYsr8mPGLQ==
+  dependencies:
+    "@babel/core" "^7.29.6"
+    "@babel/plugin-transform-object-assign" "^7.27.1"
+    "@babel/plugin-transform-react-jsx" "^7.28.6"
+    "@babel/plugin-transform-runtime" "^7.29.0"
+    "@babel/preset-env" "^7.29.2"
+    "@babel/preset-react" "^7.28.5"
+    "@babel/preset-typescript" "^7.28.5"
+    "@babel/runtime" "^7.29.2"
+    babel-loader "^9.1.0"
+    loader-utils "^1.4.0"
+    schema-utils "^3.0.0"
+    typescript "^5.9.3"
+    webpack-bundle-analyzer "^4.7.0"
+
+flarum-webpack-config@^3.1.2:
+  version "3.1.2"
+  resolved "https://registry.yarnpkg.com/flarum-webpack-config/-/flarum-webpack-config-3.1.2.tgz#e2d14884ea264728878b643830a8010308c0db72"
+  integrity sha512-KRtIidLpXJXTeDn+01DyVqabiGXSS0k2o9hGQW0qglNuNIyuTHG3Hr9Xw0Mi0sDrCz5t/X0GRsFPzCE1P7fflA==
   dependencies:
     "@babel/core" "^7.29.6"
     "@babel/plugin-transform-object-assign" "^7.27.1"
@@ -5412,10 +5431,10 @@ xmlchars@^2.2.0:
   resolved "https://registry.yarnpkg.com/xmlchars/-/xmlchars-2.2.0.tgz#060fe1bcb7f9c76fe2a17db86a9bc3ab894210cb"
   integrity sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==
 
-xslt-polyfill@^1.0.21:
-  version "1.0.37"
-  resolved "https://registry.yarnpkg.com/xslt-polyfill/-/xslt-polyfill-1.0.37.tgz#0d05be8e6e5aa9781f944976a7282e79bf36962e"
-  integrity sha512-OQE+T82dsThf5xqGl1lpwo+mgGM9nfvru2XbsNyY9rO5UeLcnwml5ZE/A3GT9nmvMyFlqMuj7xPL2wV9EqhUmg==
+xslt-polyfill@^1.0.38:
+  version "1.0.41"
+  resolved "https://registry.yarnpkg.com/xslt-polyfill/-/xslt-polyfill-1.0.41.tgz#47f5857fcf9eb90204d0eacd83fa1ff48618b323"
+  integrity sha512-ItgLuob0v5OWcp7he9QAkx/S4SsG+aQn995iDlUWn0axB+777yG3MCmqryZHdlS0AjSYJ7zZjkxh8sNoVK5bOQ==
 
 y18n@^5.0.5:
   version "5.0.8"

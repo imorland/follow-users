@@ -8,10 +8,10 @@
     "css-what": "^5.1.0"
   },
   "devDependencies": {
-    "@flarum/jest-config": "^2.1.1",
+    "@flarum/jest-config": "^2.2.0",
     "@flarum/prettier-config": "^1.0.0",
     "flarum-tsconfig": "^2.0.0",
-    "flarum-webpack-config": "^3.1.1",
+    "flarum-webpack-config": "^3.1.2",
     "prettier": "^3.0.2",
     "typescript-coverage-report": "^0.6.1",
     "webpack": "^5.104.1",
